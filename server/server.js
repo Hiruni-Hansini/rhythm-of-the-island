@@ -2,6 +2,10 @@ const dns = require("node:dns");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const express = require("express");
+const traditionRoutes = require("./routes/traditionRoutes");
+const instrumentRoutes = require("./routes/instrumentRoutes");
+const rhythmRoutes = require("./routes/rhythmRoutes");
+const anatomyRoutes = require("./routes/anatomyRoutes");
 const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
@@ -11,7 +15,16 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-
+app.use("/api/traditions", traditionRoutes);
+app.use("/api/traditions", traditionRoutes);
+app.use("/api/instruments", instrumentRoutes);
+app.use("/api/traditions", traditionRoutes);
+app.use("/api/instruments", instrumentRoutes);
+app.use("/api/rhythms", rhythmRoutes);
+app.use("/api/traditions", traditionRoutes);
+app.use("/api/instruments", instrumentRoutes);
+app.use("/api/rhythms", rhythmRoutes);
+app.use("/api/anatomy", anatomyRoutes);
 // Test API route
 app.get("/", (req, res) => {
   res.send("Rhythm of the Island API is running!");
